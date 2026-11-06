@@ -15,48 +15,48 @@ const [animals, setAnimals] = useState<Animal[]>([
   
   {
     name: "Mountain Lion",
-    image: "/images/mountain-lion.jpg",
+    image: `${import.meta.env.BASE_URL}images/mountain-bear.jpg`,
     count: 0,
 
   },
   {
     name: "Black Bear",
-    image: "/images/black-bear.jpg",
+    image: `${import.meta.env.BASE_URL}images/black-bear.jpg`,
     count: 0,
   },
   {
     name: "Elk",
-    image: "/images/elk.jpg",
+    image: `${import.meta.env.BASE_URL}images/elk.jpg`,
     count: 0,
   },
   {
     name: "Bighorn Sheep",
-    image: "/images/bighorn-sheep.jpg",
+    image: `${import.meta.env.BASE_URL}images/bighorn-sheep.jpg`,
     count: 0,
   }, 
   {
     name: "Otter",
-    image: "/images/bighorn-sheep.jpg",
+    image: `${import.meta.env.BASE_URL}images/otter.jpg`,
     count: 0,
   }, 
   {
     name: "Wolverine",
-    image: "/images/bighorn-sheep.jpg",
+    image: `${import.meta.env.BASE_URL}images/wolverine.jpg`,
     count: 0,
   }, 
   {
     name: "Wolf",
-    image: "/images/bighorn-sheep.jpg",
+    image: `${import.meta.env.BASE_URL}images/wolf.jpg`,
     count: 0,
   }, 
   {
     name: "Lynx",
-    image: "/images/bighorn-sheep.jpg",
+    image: `${import.meta.env.BASE_URL}images/lynx.jpg`,
     count: 0,
   }, 
   {
     name: "Grizzly Bear",
-    image: "/images/bighorn-sheep.jpg",
+    image: `${import.meta.env.BASE_URL}images/grizzly-bear.jpg`,
     count: 0,
   }, 
 
