@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { supabase } from "./lib/supabase";
 
+const ONE_WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+
 type Sighting = {
   id: number;
   animal_name: string;
@@ -15,9 +17,11 @@ function LogsPage() {
 
   useEffect(() => {
     async function loadSightings() {
+      const cutoff = new Date(Date.now() - ONE_WEEK_MS).toISOString();
       const { data, error } = await supabase
         .from("sightings")
         .select("*")
+        .gt("created_at", cutoff)
         .order("created_at", { ascending: false });
 
       if (error) {

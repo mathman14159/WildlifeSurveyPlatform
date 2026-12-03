@@ -59,6 +59,11 @@ const [animals, setAnimals] = useState<Animal[]>([
     image: `${import.meta.env.BASE_URL}images/grizzly-bear.jpg`,
     count: 0,
   }, 
+  {
+    name: "Other",
+    image: "",
+    count: 0,
+  }, 
 
 ]);
 const [sightingInfo, setSightingInfo] = useState<Record<string, string>>({});
