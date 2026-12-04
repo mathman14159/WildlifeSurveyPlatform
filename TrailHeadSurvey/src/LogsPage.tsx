@@ -11,18 +11,24 @@ type Sighting = {
   created_at: string;
 };
 
-function LogsPage() {
-  const [sightings, setSightings] = useState<Sighting[]>([]);
+function LogsPage({ trailId, trailName }: { trailId: string; trailName: string }) {
+  const [sightings, setSightings] = useState<Sighting[] | null>(null);
   const [error, setError] = useState("");
 
   useEffect(() => {
+    const controller = new AbortController();
+
     async function loadSightings() {
       const cutoff = new Date(Date.now() - ONE_WEEK_MS).toISOString();
       const { data, error } = await supabase
         .from("sightings")
-        .select("*")
+        .select("id, animal_name, animal_count, notes, created_at")
+        .eq("trail_id", trailId)
         .gt("created_at", cutoff)
-        .order("created_at", { ascending: false });
+        .order("created_at", { ascending: false })
+        .abortSignal(controller.signal);
+
+      if (controller.signal.aborted) return;
 
       if (error) {
         setError(error.message);
@@ -33,15 +39,18 @@ function LogsPage() {
     }
 
     loadSightings();
-  }, []);
+    return () => controller.abort();
+  }, [trailId]);
 
   return (
     <div>
-      <h1>Sighting Logs</h1>
+      <h1>Sighting Logs for {trailName}</h1>
 
-      {error && <p>{error}</p>}
+      {error && <p role="alert">{error}</p>}
+      {!error && sightings === null && <p role="status">Loading sightings…</p>}
+      {sightings?.length === 0 && <p>No sightings for this trail in the past week.</p>}
 
-      {sightings.map((sighting) => (
+      {sightings?.map((sighting) => (
         <article key={sighting.id}>
           <h2>
             {sighting.animal_count} {sighting.animal_name}

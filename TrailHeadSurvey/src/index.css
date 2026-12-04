@@ -20,6 +20,14 @@ button { cursor: pointer; }
 .hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
 #root > :not(.header) { max-width: 1240px; margin-left: auto; margin-right: auto; }
+.trail-page { padding: 42px 28px 0; }
+.trail-page h1 { margin: 0 0 10px; color: #27392a; font-family: "Source Serif 4", Georgia, serif; }
+.trail-page p { margin: 0; line-height: 1.5; }
+.trail-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 22px; margin: 24px 0 0; padding: 0 0 42px; list-style: none; }
+.trail-link { display: block; height: 100%; padding: 20px; border: 1px solid #d7dad3; border-radius: 3px; color: #38443a; background: #fff; text-decoration: none; box-shadow: 0 2px 5px rgba(32, 43, 31, .10); }
+.trail-link h2 { margin: 0 0 8px; color: #42671d; font-family: "Source Serif 4", Georgia, serif; font-size: 1.35rem; text-decoration: underline; }
+.trail-link:hover { border-color: #5d802c; background: #f3f5f0; }
+.trail-link:focus-visible { outline: 3px solid #5d802c; outline-offset: 3px; }
 .card-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; padding: 42px 28px 28px; }
 .card { overflow: hidden; display: flex; flex-direction: column; min-height: 390px; border: 1px solid #d7dad3; border-radius: 3px; background: #fff; box-shadow: 0 2px 5px rgba(32, 43, 31, .10); transition: box-shadow .2s ease, transform .2s ease; }
 .card:hover { transform: translateY(-2px); box-shadow: 0 5px 13px rgba(32, 43, 31, .14); }
@@ -47,6 +55,8 @@ button { cursor: pointer; }
   .nav-menu.open { display: flex; }
   .nav-menu a { padding: 12px 0; border-bottom: 1px solid #e1e4de; }
   .nav-menu a.active { border-bottom: 1px solid #e1e4de; color: #486c22; }
+  .trail-page { padding: 28px 18px 0; }
+  .trail-list { gap: 16px; }
   .card-container { grid-template-columns: 1fr; gap: 16px; padding: 24px 18px; }
   .card { min-height: 0; }
   .card img { height: 190px; }

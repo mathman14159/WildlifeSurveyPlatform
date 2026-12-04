@@ -10,7 +10,7 @@ type Animal = {
   count: number;
 }
 
-function SurveyPage() { 
+function SurveyPage({ trailId }: { trailId: string }) {
 const [animals, setAnimals] = useState<Animal[]>([
   
   {
@@ -98,6 +98,7 @@ function addAnimal(index: number) {
   const sightingsToSave = animals
     .filter((animal) => animal.count > 0)
     .map((animal) => ({
+      trail_id: trailId,
       animal_name: animal.name,
       animal_count: animal.count,
       notes: sightingInfo[animal.name] || null,

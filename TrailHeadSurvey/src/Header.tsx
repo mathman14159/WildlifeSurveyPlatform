@@ -2,7 +2,7 @@
 import { NavLink } from "react-router-dom";
 
 
-function Header() {
+function Header({ trailId }: { trailId?: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   function toggleMenu() {
@@ -34,11 +34,18 @@ function Header() {
 
       <nav className={`nav-menu ${menuOpen ? "open" : ""}`}>
         <NavLink to="/" onClick={closeMenu} end>
-          Report a Sighting
+          Choose a Trail
         </NavLink>
-        <NavLink to="/logs" onClick={closeMenu}>
-          View Sighting Logs
-        </NavLink>
+        {trailId && (
+          <>
+            <NavLink to={`/trails/${trailId}`} onClick={closeMenu} end>
+              Report a Sighting
+            </NavLink>
+            <NavLink to={`/trails/${trailId}/logs`} onClick={closeMenu}>
+              View Sighting Logs
+            </NavLink>
+          </>
+        )}
       </nav>
     </header>
   );
